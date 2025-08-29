@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relógio Digital Estilizado</title>
+    <style>
+        
+    body {
+      margin: 0;
+      background-color: #007BFF; /* Fundo azul */
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: #fff;
+    }
+
+    .clock-container {
+      background-color: #ffffff;
+      border-radius: 50% 50% 45% 45%;
+      width: 300px;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .clock {
+      font-size: 48px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* Sinos do despertador */
+    .bell {
+      width: 60px;
+      height: 60px;
+      background-color: #ffcc00;
+      border-radius: 50%;
+      position: absolute;
+      top: -30px;
+    }
+
+    .bell.left {
+      left: 20px;
+    }
+
+    .bell.right {
+      right: 20px;
+    }
+
+    /* Botão estilizado */
+    button {
+      margin-top: 30px;
+      padding: 12px 24px;
+      font-size: 16px;
+      background-color: #28a745;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+  
+    </style>
+</head>
+<body>
+    <div class="clock-container">
+        <div class="bell left"></div>
+        <div class="bell right"></div>
+        <div id="clock" class="clock">11:37:25</div>
+    </div>
+    <button onclick="toggleFormat()">Alternar Formato</button>
+    <script>
+        
+    let is24HourFormat = true;
+
+function padZero(num) {
+  return num < 10 ? '0' + num : num;
+}
+
+function formatTime(hour, minute, second) {
+  if (is24HourFormat) {
+    return `${padZero(hour)}:${padZero(minute)}:${padZero(second)}`;
+  } else {
+    let period = hour >= 12 ? 'PM' : 'AM';
+    hour = hour % 12;
+    hour = hour ? hour : 12;
+    return `${padZero(hour)}:${padZero(minute)}:${padZero(second)} ${period}`;
+  }
+}
+
+function updateClock() {
+  const now = new Date();
+  const hour = now.getHours();
+  const minute = now.getMinutes();
+  const second = now.getSeconds();
+
+  document.getElementById('clock').textContent = formatTime(hour, minute, second);
+}
+
+function toggleFormat() {
+  is24HourFormat = !is24HourFormat;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+    </script>
+    <script>
+        
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+    </script>
+    
+</body>
+</html>
